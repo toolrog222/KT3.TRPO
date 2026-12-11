@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Аудитор .env-конфигов</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>Аудитор .env-конфигов и генератор .env.example</h1>
+    <p class="subtitle">Проверка настроек сервера и безопасная генерация шаблона</p>
+  </header>
+
+  <main class="container">
+    <!-- Ввод -->
+    <section class="panel">
+      <h2>Исходный .env</h2>
+      <textarea id="envInput" spellcheck="false" placeholder="Вставьте содержимое .env-файла..."></textarea>
+      <div class="toolbar">
+        <button id="btnSample" type="button" class="btn btn-secondary">Вставить тестовый .env</button>
+        <button id="btnValidate" type="button" class="btn btn-primary">Проверить конфиг</button>
+        <button id="btnGenerate" type="button" class="btn btn-primary">Сформировать .env.example</button>
+      </div>
+    </section>
+
+    <!-- Статистика -->
+    <section class="panel">
+      <h2>Сводная статистика</h2>
+      <div class="stats" id="stats">
+        <div class="stat-card"><span class="stat-label">Всего настроек</span><span class="stat-value" id="statTotal">0</span></div>
+        <div class="stat-card stat-ok"><span class="stat-label">Валидных</span><span class="stat-value" id="statValid">0</span></div>
+        <div class="stat-card stat-err"><span class="stat-label">С ошибками</span><span class="stat-value" id="statInvalid">0</span></div>
+        <div class="stat-card stat-syn"><span class="stat-label">Синтаксических</span><span class="stat-value" id="statSyntax">0</span></div>
+      </div>
+    </section>
+
+    <!-- Фильтр + таблица -->
+    <section class="panel">
+      <h2>Результаты проверки</h2>
+      <div class="filter">
+        <label><input type="radio" name="filter" value="all" checked> Все</label>
+        <label><input type="radio" name="filter" value="errors"> Только ошибки</label>
+      </div>
+      <div class="table-wrap">
+        <table id="resultTable">
+          <thead>
+            <tr>
+              <th>№ строки</th>
+              <th>Ключ</th>
+              <th>Значение</th>
+              <th>Статус / Описание ошибки</th>
+            </tr>
+          </thead>
+          <tbody id="resultBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Генерация -->
+    <section class="panel">
+      <h2>Сгенерированный .env.example</h2>
+      <div class="toolbar">
+        <button id="btnCopy" type="button" class="btn btn-secondary">Копировать</button>
+        <button id="btnDownload" type="button" class="btn btn-secondary">Скачать .env.example</button>
+        <span id="copyStatus" class="copy-status" role="status" aria-live="polite"></span>
+      </div>
+      <pre id="exampleOutput" class="example-output"></pre>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
